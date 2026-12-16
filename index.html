@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Sabhi characters sahi dikhane ke liye -->
+    <meta charset="UTF-8">
+    <!-- Mobile par sahi size -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Browser tab ka naam -->
+    <title>Login System</title>
+    <!-- CSS file jodna -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login card -->
+    <main id="loginView" class="card">
+        <h1>Log in</h1>
+        <p class="hint">Demo: demo@example.com / Demo@123</p>
+
+        <!-- novalidate: validation hum JS se karenge -->
+        <form id="loginForm" novalidate>
+            <!-- Email box aur uska error -->
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username">
+            <small id="emailError" class="error" aria-live="polite"></small>
+
+            <!-- Password box aur Show button -->
+            <label for="password">Password</label>
+            <div class="row">
+                <input id="password" type="password" autocomplete="current-password">
+                <button type="button" id="toggle">Show</button>
+            </div>
+
+            <!-- Password strength bar, text aur error -->
+            <meter id="meter" min="0" max="4" low="2" high="3" optimum="4" value="0"></meter>
+            <small id="strength"></small>
+            <small id="passwordError" class="error" aria-live="polite"></small>
+
+            <!-- Login yaad rakhne ka checkbox -->
+            <label class="check"><input id="remember" type="checkbox"> Remember me</label>
+            <!-- Login button -->
+            <button type="submit" class="primary">Log in</button>
+            <!-- Galat email/password ka message -->
+            <small id="formError" class="error" aria-live="polite"></small>
+        </form>
+    </main>
+
+    <!-- Dashboard: login ke baad hi dikhta hai -->
+    <main id="dashboard" class="card" hidden>
+        <h1>Dashboard</h1>
+        <p>You are logged in as <strong id="userEmail"></strong>.</p>
+        <button id="logout" class="primary">Log out</button>
+    </main>
+
+    <!-- JavaScript file sabse neeche -->
+    <script src="script.js"></script>
+</body>
+
+</html>
